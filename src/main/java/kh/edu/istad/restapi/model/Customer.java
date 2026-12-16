@@ -1,7 +1,9 @@
 package kh.edu.istad.restapi.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
+import lombok.
+
+        Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
@@ -11,19 +13,19 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "m2_customers") // កំណត់ឈ្មោះ Table ក្នុង Database
+@Table(name = "m2_customers")
 public class Customer {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-
-    private String username;
+    @Column(length = 11, unique = true, nullable = false)
+    private String phoneNumber;
+    @Column(length = 40, unique = true, nullable = false)
     private String email;
+    @Column(columnDefinition = "TEXT")
     private String address;
-    private String phone;
+    @Column(nullable = false)
     private Boolean isDeleted;
-
     @OneToOne
-    @JoinColumn(name = "user_id")
     private User user;
+
 }

@@ -1,13 +1,14 @@
 package kh.edu.istad.restapi;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootTest
-class M2RestApiApplicationTests {
+@SpringBootApplication
+public class M2RestApiApplicationTests {
 
-    @Test
-    void contextLoads() {
+    public static void main(String[] args) {
+        SpringApplication.run(M2RestApiApplicationTests.class, args);
+
     }
 
 }

@@ -1,65 +1,16 @@
-package kh.edu.istad.restapi.service.Impl;
+package kh.edu.istad.restapi.service;
 
-import kh.edu.istad.restapi.dto.CreateUserRequest;
-import kh.edu.istad.restapi.dto.UserResponse;
-import kh.edu.istad.restapi.mapper.UserMapper;
-import kh.edu.istad.restapi.model.User;
-import kh.edu.istad.restapi.repository.UserRepository;
-import kh.edu.istad.restapi.service.UserService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+import kh.edu.istad.restapi.dto.CategoryResponse;
+import kh.edu.istad.restapi.model.Category;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.UUID;
 
-@Service
-@RequiredArgsConstructor
-public class UserServiceImpl implements UserService {
-    private final UserRepository userRepository;
-    private final UserMapper userMapper;
-
-    @Override
-    public Page<UserResponse> getAllUserWithPaging(int pageNumber, int sizeNumber) {
-        Pageable pageable = PageRequest.of(pageNumber, sizeNumber);
-        return userRepository.findAll(pageable)
-                .map(userMapper::mapUserToUserResponse);
-    }
-
-    @Override
-    public List<UserResponse> getAll() {
-        return userRepository.findAll()
-                .stream()
-                .map(userMapper::mapUserToUserResponse)
-                .toList();
-    }
-
-    @Override
-    public UserResponse getById(UUID id) {
-        return userRepository.findById(id)
-                .map(userMapper::mapUserToUserResponse)
-                .orElseThrow(()-> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User Not Found."
-                ));
-    }
-
-    @Override
-    public User create(CreateUserRequest request) {
-        User user = new User();
-        user.setName(request.name());
-        user.setUsername(request.username());
-        user.setPassword(request.password());
-        return null;
-    }
-
-    @Override
-    public void deleteById(UUID id) {
-        userRepository.deleteById(id);
-    }
-
-
+public interface CategoryService {
+    List<CategoryResponse> filterCategories(String name, Sort sort);
+    void updateCategoryIcon(Integer id, String icon);
+    void updateCategoryName(Integer id, String name);
 }

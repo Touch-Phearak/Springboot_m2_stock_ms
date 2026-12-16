@@ -7,44 +7,70 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-@Slf4j
+import java.util.List;
+import java.util.Scanner;
+
 @Component
+@Slf4j
 @RequiredArgsConstructor
 public class UserInitialization {
+    Scanner scanner = new Scanner(System.in);
     private final UserRepository userRepository;
 
     @PostConstruct
     void init(){
-        log.info("Initializing user data...");
 
-        // 1. Create entity object
-        User user1 = new User();
-        user1.setName("Sanford");
-        user1.setUsername("@alex.sanford11");
-        user1.setRole("Software Developer");
-        user1.setPassword("!@#5678");
-        user1.setActive(true);
+        log.info("User Initializing....");
+        log.info("Waiting a bit ....");
 
-        User user2 = new User();
-        user2.setName("Panha");
-        user2.setUsername("@keo11panha");
-        user2.setRole("Administrator");
-        user2.setPassword("!@#Nha123");
-        user2.setActive(true);
+//        User user =  new User();
+//        IO.print("Enter your name: ");
+//        user.setName(scanner.nextLine());
+///      user.setName("rak");
+//        IO.print("Enter your username: ");
+//        user.setUsername(scanner.nextLine());
+///     user.setUsername("rak.71$");
+//        user.setIsActive(true);
+//        IO.print("Enter your password: ");
+//        user.setPassword(scanner.next());
+///        user.setPassword("123456789");
 
-        User user3 = new User();
-        user3.setName("Phearak");
-        user3.setUsername("@rakzz");
-        user3.setRole("Customer");
-        user3.setPassword("1234rakzz");
-        user3.setActive(true);
+//        User user1 = new User();
+//        user1.setName("John Doe");
+//        user1.setUsername("johndoe");
+//        user1.setPassword("password123");
+//        user1.setIsActive(true);
+//
+//        User user2 = new User();
+//        user2.setName("Jane Smith");
+//        user2.setUsername("janesmith");
+//        user2.setPassword("secret456");
+//        user2.setIsActive(true);
+//
+//        User user3 = new User();
+//        user3.setName("Alex Johnson");
+//        user3.setUsername("alex");
+//        user3.setPassword("pass789");
+//        user3.setIsActive(false);
+//
+//
+//
+//
+//        if(userRepository.count() == 0){
+//            userRepository.save(user1);
+//            userRepository.save(user2);
+//            userRepository.save(user3);
+//        }
 
-        // 2. Start saving user in database
+        // method 2 use with @Builder lombok add in the User Entity
         if (userRepository.count() == 0) {
-            userRepository.save(user1);
-            userRepository.save(user2);
-            userRepository.save(user3);
+            userRepository.saveAll(List.of(
+                    User.builder().name("John Doe").username("johndoe").password("password123").isActive(true).build(),
+                    User.builder().name("Jane Smith").username("janesmith").password("secret456").isActive(true).build(),
+                    User.builder().name("Alex Johnson").username("alex").password("pass789").isActive(false).build()
+            ));
         }
+
 
     }
 }
