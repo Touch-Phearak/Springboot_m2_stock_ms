@@ -1,4 +1,12 @@
 package kh.edu.istad.restapi.service;
 
-public class CategoryService {
+import kh.edu.istad.restapi.dto.CategoryResponse;
+import org.springframework.data.domain.Sort;
+
+import java.util.List;
+
+public interface CategoryService {
+    List<CategoryResponse> filterCategories(String name, Sort sort);
+    void updateCategoryIcon(Integer id, String icon);
+    void updateCategoryName(Integer id, String name);
 }

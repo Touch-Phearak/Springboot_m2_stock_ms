@@ -34,7 +34,7 @@ public class UserRepositoryClass {
 
     public User insert(User user){
         user.setId(UUID.randomUUID());
-        user.setIsActive(true);
+        user.setActive(true);
         users.add(user);
         return user;
     }

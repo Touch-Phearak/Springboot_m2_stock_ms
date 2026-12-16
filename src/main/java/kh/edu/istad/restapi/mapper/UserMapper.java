@@ -13,7 +13,7 @@ public interface UserMapper {
     UserResponse mapUserToUserResponse(User user);
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "active", ignore = true)
+    @Mapping(target = "isActive", ignore = true)
     @Mapping(target = "customer", ignore = true)
     User mapCreateUserRequestToUser(CreateUserRequest request);
 }

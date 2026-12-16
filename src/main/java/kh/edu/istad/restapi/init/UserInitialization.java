@@ -65,9 +65,9 @@ public class UserInitialization {
         // method 2 use with @Builder lombok add in the User Entity
         if (userRepository.count() == 0) {
             userRepository.saveAll(List.of(
-                    User.builder().name("John Doe").username("johndoe").password("password123").isActive(true).build(),
-                    User.builder().name("Jane Smith").username("janesmith").password("secret456").isActive(true).build(),
-                    User.builder().name("Alex Johnson").username("alex").password("pass789").isActive(false).build()
+                    User.builder().name("John Doe").username("johndoe").password("password123").role("USER").isActive(true).build(),
+                    User.builder().name("Jane Smith").username("janesmith").password("secret456").role("USER").isActive(true).build(),
+                    User.builder().name("Alex Johnson").username("alex").password("pass789").role("USER").isActive(false).build()
             ));
         }
 
