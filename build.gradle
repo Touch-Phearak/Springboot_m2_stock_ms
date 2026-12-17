@@ -19,9 +19,11 @@ repositories {
 }
 
 dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
     // SWAGGER UI
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-scalar:3.2.1'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
     // mapstruct
     compileOnly("org.mapstruct:mapstruct:1.6.3")
     annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
